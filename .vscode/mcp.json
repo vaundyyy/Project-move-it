@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "github-token",
+      "description": "GitHub Personal Access Token (permissões repo e read:org)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "angular-cli": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["node_modules/@angular/cli/bin/ng.js", "mcp"],
+      "cwd": "${workspaceFolder}"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@playwright/mcp@latest"]
+    },
+    "github": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${input:github-token}"
+      }
+    },
+    "iconify": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "iconify-mcp"]
+    },
+    "lighthouse": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "lighthouse-mcp"]
+    },
+  }
+}
